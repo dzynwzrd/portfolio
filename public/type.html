@@ -11,27 +11,31 @@
 <link rel="preload" href="/a/ink.webp" as="image" type="image/webp" fetchpriority="high" crossorigin>
 <link rel="preload" href="/a/fonts/barlow-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/a/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/fonts/dm-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:swap;src:url(/a/fonts/barlow-400.woff2)}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url(/a/fonts/barlow-500.woff2)}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(/a/fonts/barlow-600.woff2)}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:800;font-display:swap;src:url(/a/fonts/barlow-800.woff2)}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:900;font-display:swap;src:url(/a/fonts/barlow-900.woff2)}
-@font-face{font-family:Epilogue;font-weight:400;font-display:swap;src:url(/a/fonts/epilogue-400.woff2)}
-@font-face{font-family:Epilogue;font-weight:700;font-display:swap;src:url(/a/fonts/epilogue-700.woff2)}
-@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(/a/fonts/fraunces-600.woff2)}
-@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/a/fonts/manrope-400.woff2)}
-@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/a/fonts/manrope-700.woff2)}
-@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(/a/fonts/dm-sans-400.woff2)}
-@font-face{font-family:"DM Sans Heavy";font-weight:800;font-display:swap;src:url(/a/fonts/dm-sans-800.woff2)}
-@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(/a/fonts/dm-sans-600.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:block;src:url(/a/fonts/barlow-400.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:block;src:url(/a/fonts/barlow-500.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:block;src:url(/a/fonts/barlow-600.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:800;font-display:block;src:url(/a/fonts/barlow-800.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:900;font-display:block;src:url(/a/fonts/barlow-900.woff2)}
+@font-face{font-family:Epilogue;font-weight:400;font-display:block;src:url(/a/fonts/epilogue-400.woff2)}
+@font-face{font-family:Epilogue;font-weight:700;font-display:block;src:url(/a/fonts/epilogue-700.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;font-display:block;src:url(/a/fonts/fraunces-600.woff2)}
+@font-face{font-family:Manrope;font-weight:400;font-display:block;src:url(/a/fonts/manrope-400.woff2)}
+@font-face{font-family:Manrope;font-weight:700;font-display:block;src:url(/a/fonts/manrope-700.woff2)}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:block;src:url(/a/fonts/dm-sans-400.woff2)}
+@font-face{font-family:"DM Sans Heavy";font-weight:800;font-display:block;src:url(/a/fonts/dm-sans-800.woff2)}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:block;src:url(/a/fonts/dm-sans-600.woff2)}
 /* Swap the typeface here: change --main once Pennypacker files are in */
 :root{color-scheme:light;--main:"Barlow Semi Condensed","Arial Narrow",sans-serif;--body:"DM Sans",Arial,sans-serif;--type:"DM Sans",Arial,sans-serif;
 --wall:#cacac8;--paper:#f4f4f1;--ink:#0b0b0b;--pop:#f2c21b;--pen:#d8211b}
 *{box-sizing:border-box;min-width:0;letter-spacing:-.02em}
 html.nf{--film:url(/a/film.webp)}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--wall) url(/a/concrete.jpg);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+body{margin:0;background:var(--wall) url(/a/concrete.webp);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
 a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 .wrap{max-width:1320px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
 h1,h2,h3,p{margin:0}
@@ -39,7 +43,14 @@ h2{font:900 clamp(44px,8vw,112px)/.88 var(--main);text-transform:uppercase;}
 .ink{-webkit-mask:url(/a/ink.webp) 0 0/900px;mask:url(/a/ink.webp) 0 0/900px}
 .pen{position:absolute;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round;overflow:visible;pointer-events:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.fw nav,.fw h1,.fw .intro,.fw .case header>*{visibility:hidden}
 </style>
+<script>
+// Hold the opening screen until its fonts and ink texture are in, then paste it up. Gives up waiting after 3 seconds
+document.documentElement.classList.add('fw');
+window.fontsIn=Promise.race([Promise.all(['900 20px "Barlow Semi Condensed"','800 20px "Barlow Semi Condensed"','600 20px "Barlow Semi Condensed"','400 20px "DM Sans"','600 20px "DM Sans"','800 20px "DM Sans Heavy"'].map(f=>document.fonts.load(f)).concat(new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=i.onerror=r;i.src='/a/ink.webp'}))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
+fontsIn.then(()=>document.documentElement.classList.remove('fw'));
+</script>
 </head>
 <body>
 
@@ -56,10 +67,10 @@ h1{position:relative;font:900 11.4vw/.82 var(--main);text-transform:uppercase;ma
 .strip .lip{background:#fff}
 .strip .face{inset:5px 0 6px}
 .strip b{position:relative;display:block;font-weight:900;padding:.25em .3em .22em}
-.s1{margin-inline:auto;rotate:-1.6deg}.s1 .face{background:var(--paper)}
-.s2{margin:-.4vw 0 0 8vw;font-size:17.6vw;rotate:.9deg;color:var(--paper);z-index:2}.s2 .face{background:var(--ink)}
+.s1{margin-inline:auto;rotate:-1.6deg}.s1 .face{background-color:var(--paper);}.s1{--tx:url(/a/paper/crumple.webp)}.strip .tex{inset:5px 0 6px;background:var(--tx) 50% 40%/cover;mix-blend-mode:hard-light;pointer-events:none}.strip,.ply{isolation:isolate}
+.s2{margin:-.4vw 0 0 8vw;font-size:17.6vw;rotate:.9deg;color:var(--paper);z-index:2}.s2 .face{background-color:var(--ink);}.s2{--tx:url(/a/paper/fold.webp)}
 .s2 b{padding:.2em .24em .17em}
-.s3{margin:-1.6vw 0 0 5.5vw;font-size:12.4vw;rotate:-.7deg;height:1.29em}.s3 .face{background:var(--bg,#d8211b)}.ply{display:block;color:var(--fg,#fff)}.s3{touch-action:pan-y}.peeling .s1,.peeling .s2{pointer-events:none}.pto{position:relative;height:100%}.pun{position:absolute;inset:0}.s3 b{height:100%;display:grid;align-content:center;padding-left:.36em}.fly,.flap,.fja{position:absolute;inset:0;display:block;pointer-events:none}.fly{filter:drop-shadow(3px 4px 5px #0007);z-index:3}.flap{transform-origin:0 0;}.strip .fja i,.fja i{position:absolute;inset:auto;left:0;top:0;transform-origin:0 0}.hit{position:absolute;left:-.1em;bottom:-.1em;width:.95em;height:.95em;z-index:5;cursor:grab;touch-action:none}.hit:active{cursor:grabbing}.strip{-webkit-user-select:none;user-select:none}@media(max-width:700px){.hit{width:1.05em;height:1.05em}}.hstx{display:block;width:max-content;font-style:normal;white-space:nowrap}.ring{stroke:#f2c21b;transition:stroke .3s}
+.s3{margin:-1.6vw 0 0 5.5vw;font-size:12.4vw;rotate:-.7deg;height:1.29em}.s3 .face{background-color:var(--bg,#d8211b)}.ply{display:block;color:var(--fg,#fff)}.s3{touch-action:pan-y}.peeling .s1,.peeling .s2{pointer-events:none}.pto{position:relative;height:100%}.pun{position:absolute;inset:0}.s3 b{height:100%;display:grid;align-content:center;padding-left:.36em}.fly,.flap,.fja{position:absolute;inset:0;display:block;pointer-events:none}.fly{filter:drop-shadow(3px 4px 5px #0007);z-index:3}.flap{transform-origin:0 0;}.strip .fja i,.fja i{position:absolute;inset:auto;left:0;top:0;transform-origin:0 0}.hit{position:absolute;left:-.1em;bottom:-.1em;width:.95em;height:.95em;z-index:5;cursor:grab;touch-action:none}.hit:active{cursor:grabbing}.strip{-webkit-user-select:none;user-select:none}@media(max-width:700px){.hit{width:1.05em;height:1.05em}}.hstx{display:block;width:max-content;font-style:normal;white-space:nowrap}.ring{stroke:#f2c21b;transition:stroke .3s}
 @media(hover:hover) and (pointer:fine){.strip{cursor:grab}.strip:active{cursor:grabbing}}
 .ring{inset:-3% -2% -4%;width:104%;height:107%;z-index:3;stroke-width:7}
 .cur{position:absolute;right:5.5vw;bottom:-3.5vw;width:15vw;z-index:4;rotate:-9deg;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}.cur svg{display:block;width:100%;overflow:visible}.hsvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -76,10 +87,10 @@ h1{position:relative;font:900 11.4vw/.82 var(--main);text-transform:uppercase;ma
 <header class="hero">
 <nav class="wrap" aria-label="Main"><a href="/#top" id="top">Yash Shetty</a><a href="/#work">Work</a><a href="/#play">Play</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
 <h1 aria-label="Designs people actually want to use.">
-<span class="strip s1" data-x="-.10" aria-hidden="true"><i class="sh"></i><i class="lip"></i><i class="face"></i><b class="ink"><span>Designs </span><span>people</span></b></span>
-<span class="strip s2" data-x=".13" aria-hidden="true"><i class="sh"></i><i class="lip"></i><i class="face"></i><b class="ink">actually</b>
+<span class="strip s1" data-x="-.10" aria-hidden="true"><i class="sh"></i><i class="lip"></i><i class="face"></i><b class="ink"><span>Designs </span><span>people</span></b><i class="tex"></i></span>
+<span class="strip s2" data-x=".13" aria-hidden="true"><i class="sh"></i><i class="lip"></i><i class="face"></i><b class="ink">actually</b><i class="tex"></i>
 <svg class="pen ring" viewBox="0 0 800 200" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M96 38C260 2 610-4 738 44c74 32 52 104-66 130C500 206 190 208 66 166-28 128 10 58 150 28 300 2 520 6 640 22"/></svg></span>
-<span class="strip s3" data-x="-.17" aria-hidden="true"><i class="sh"></i><span class="ply pun"><i class="lip"></i><i class="face"></i><b class="ink"><em class="hstx"></em></b></span><span class="ply pto"><i class="lip"></i><i class="face"></i><b class="ink"><em class="hstx"><span>want </span><span>to use.</span></em></b></span><span class="fly"><span class="flap"><span class="fja"><i></i></span></span></span><span class="hit"></span></span>
+<span class="strip s3" data-x="-.17" aria-hidden="true"><i class="sh"></i><span class="ply pun"><i class="lip"></i><i class="face"></i><b class="ink"><em class="hstx"></em></b><i class="tex"></i></span><span class="ply pto"><i class="lip"></i><i class="face"></i><b class="ink"><em class="hstx"><span>want </span><span>to use.</span></em></b><i class="tex"></i></span><span class="fly"><span class="flap"><span class="fja"><i></i></span></span></span><span class="hit"></span></span>
 <button class="cur" id="nxt" aria-label="Paste up the next version of the headline"><svg viewBox="0 0 120 170" aria-hidden="true"><path d="M8 6 112 108 66 110 92 158 70 168 46 118 12 148Z" fill="#0003" transform="translate(5 6)"/><path d="M8 6 112 108 66 110 92 158 70 168 46 118 12 148Z" fill="#fff" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/></svg></button>
 </h1><p class="hsvh" id="hsay" aria-live="polite"></p>
 <div class="wrap intro"><p>Hi, I’m Yash, a Creative Technologist living in Jersey City. I indulge in a little bit of all things design. Product Design work by day, posters by night, and I don’t really see them as separate jobs. I’m looking for roles in Product Design and Project Management, or a spring/summer 2027 internship.</p><dl class="fcts"><div><dt class="onl">Currently</dt><dd>MS in Digital Product Design, NYIT</dd></div><div><dt>Previously</dt><dd>Sogolytics, GeBBS Healthcare</dd></div><div><dt class="nxp">Up next</dt><dd>Product <span style="white-space:nowrap">Design /</span> Project Management</dd></div><div><dt>Resume</dt><dd><a href="/resume">Have a look</a></dd></div></dl></div>
@@ -183,7 +194,7 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 .play .wrap p{font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin-top:22px}
 .tug{position:relative;display:flex;height:clamp(500px,54vw,680px);overflow:hidden;--p:50%}
 .half{position:relative;overflow:hidden;height:100%}
-.ha{width:var(--p);background:var(--wall) url(/a/concrete.jpg);container-type:size}
+.ha{width:var(--p);background:var(--wall) url(/a/concrete.webp);container-type:size}
 .hm{flex:1;background:#101010 var(--film,none) center/cover;color:#f4f4f1;display:flex;flex-direction:column;justify-content:center;gap:18px}
 #cols{position:absolute;top:0;left:0;height:100%;display:flex;--g:clamp(8px,1vw,14px);--c:max(19cqh,calc((100cqw - 26px - 5*var(--g))/4));gap:var(--g);padding-left:var(--g)}
 .col{display:flex;flex-direction:column;width:var(--c);height:max-content;flex:none;animation:up 70s linear infinite;will-change:transform}
@@ -296,7 +307,7 @@ p,li,dd,q,blockquote,.lede{text-wrap:balance}@media(max-width:700px){.lede,.intr
 <div class="cal"><div class="days" id="days" role="group" aria-label="October, tap the days you bought bananas"></div><div aria-live="polite"><p class="say" id="say"></p><p class="lede" id="why"></p><button class="reset" id="calreset">Reset</button></div></div></div></section>
 
 <style>
-.flow{background:var(--wall) url(/a/concrete.jpg)}
+.flow{background:var(--wall) url(/a/concrete.webp)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(36px,5vw,70px)}
 .steps figure{margin:0}.steps figure:nth-child(even){margin-top:clamp(24px,5vw,70px)}
 .steps h3{font:800 clamp(28px,2.8vw,40px)/1 var(--main);margin:26px 0 8px}
@@ -582,7 +593,7 @@ p,li,dd,q,blockquote,.lede{text-wrap:balance}@media(max-width:700px){.lede,.intr
 <!-- Type casting, shown at #type -->
 <style>
 #type-view .ch{background:#53386c;color:#f4f4f1}#type-view .fx div{border-color:#9dce5b}#type-view .ch h1{color:#9dce5b;outline:0}
-@font-face{font-family:"Special Elite";font-display:swap;src:url(/a/fonts/special-elite.woff2)}.tyc{background:#53386c;color:#9dce5b}.tyc #tcb{inset:12% 0 14%;border:0;background:none;color:inherit;padding:0 5%;display:grid;grid-template-columns:repeat(2,1fr);place-items:center;font-size:64cqw;line-height:.72;text-transform:uppercase;cursor:pointer;z-index:2;touch-action:manipulation}.tyc #tcb span{position:static;display:block}.tyc #tcb:focus-visible{outline-color:#fff;outline-offset:-8px}
+@font-face{font-family:"Special Elite";font-display:block;src:url(/a/fonts/special-elite.woff2)}.tyc{background:#53386c;color:#9dce5b}.tyc #tcb{inset:12% 0 14%;border:0;background:none;color:inherit;padding:0 5%;display:grid;grid-template-columns:repeat(2,1fr);place-items:center;font-size:64cqw;line-height:.72;text-transform:uppercase;cursor:pointer;z-index:2;touch-action:manipulation}.tyc #tcb span{position:static;display:block}.tyc #tcb:focus-visible{outline-color:#fff;outline-offset:-8px}
 .tfan{position:relative;aspect-ratio:1/1.16;margin-top:clamp(0px,2vw,30px)}.tfan img{position:absolute;width:60%;height:auto;box-shadow:0 18px 34px -10px #000a}
 .tfan img:nth-child(1){left:-3%;top:4%;rotate:-9deg}.tfan img:nth-child(2){right:-6%;top:0;rotate:7deg}.tfan img:nth-child(3){left:18%;top:27%;rotate:-1.5deg}
 .t-b1{background:#f4f4f1}.t-b2{background:#0b0b0b;color:#f4f4f1}.t-b4{background:#fff200}.t-b5{background:#0b0b0b;color:#f4f4f1}
@@ -906,7 +917,7 @@ const songs=[{t:'Half Asleep',n:'Listen on Spotify',cover:'/a/songs/half-asleep.
 // Torn paper edges
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const tear=(d,n=46)=>{const a=[],b=[];for(let i=0;i<=n;i++){const x=(i/n*100).toFixed(1);a.push(`${x}% ${(rnd()**2*d).toFixed(1)}px`);b.unshift(`${x}% calc(100% - ${(rnd()**2*d).toFixed(1)}px)`)}return`polygon(${a},${b})`};
-for(const s of $$('.strip')){const p=tear(9);$('.sh',s).style.clipPath=p;$('.lip',s).style.clipPath=p;$('.face',s).style.clipPath=tear(8)}
+for(const s of $$('.strip')){const p=tear(9);$('.sh',s).style.clipPath=p;$('.lip',s).style.clipPath=p;$('.face',s).style.clipPath=$('.tex',s).style.clipPath=tear(8)}
 
 // Scroll drift
 const strips=$$('.strip').map(e=>({e,k:+e.dataset.x,dx:0,dy:0})),cur=$('.cur'),lift=$('[data-lift]'),spin=$('[data-spin]'),drop=$('[data-drop]');
@@ -933,13 +944,13 @@ const slap=new IntersectionObserver(es=>{let i=0;for(const e of es){if(!e.isInte
  for(const p of $$('.pen path',e.target))draw(p,d+(e.target.matches('.hi')?1150:450));
  $$('.ht',e.target).forEach((h,n)=>h.animate([{transform:`translateX(${-h.dataset.d}px)`},{transform:'none'}],{duration:620,delay:d+300+n*50,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}))}},{threshold:.12});
 $$('.post').forEach(e=>slap.observe(e));
-if(!rm.matches){strips.forEach((s,i)=>s.e.animate([{translate:`${i%2?60:-60}vw 0`},{translate:'0 0'}],{duration:620,delay:i*120,easing:'cubic-bezier(.15,1.1,.35,1)',fill:'backwards'}));draw($('.ring path'),950)}
+fontsIn.then(()=>{document.documentElement.classList.remove('fw');if(rm.matches)return;strips.forEach((s,i)=>s.e.animate([{translate:`${i%2?60:-60}vw 0`},{translate:'0 0'}],{duration:620,delay:i*120,easing:'cubic-bezier(.15,1.1,.35,1)',fill:'backwards'}));draw($('.ring path'),950)});
 // Headline posters: click the cursor, the bottom strip falls off and the next one is pasted up
-{const H=[['want ','to use.','#d8211b','#fff','#f2c21b'],['under','stand.','#f2c21b'],['won’t ','forget.','#f793cf'],['enjoy ','using.','#ff6a1f','','#fff'],['come ','back to.','#e4ff6b'],['don’t ','hate.','#c9a878']];
+{const H=[['want ','to use.','#d8211b','#fff','#f2c21b'],['under','stand.','#f2c21b'],['won’t ','forget.','#f793cf'],['enjoy ','using.','#ff6a1f','','#fff'],['come ','back to.','#e4ff6b'],['don’t ','hate.','#c9a878']],PA=['paste','pulp','crumple','fold','pulp','card'];
 const s=$('.s3'),top=$('.pto',s),und=$('.pun',s),fly=$('.fly',s),flap=$('.flap',s),hit=$('.hit',s),jag=$('.fja',s),shd=$('i',jag),nx=$('#nxt'),h=$('h1');
 let n=0,W=0,D=0,raf=0,busy=false,again=false,em=1,w=1,hh=1,hov=0;
 const span=k=>`<span>${H[k][0]}</span><span>${H[k][1]}</span>`;
-const fill=(p,k)=>{p.style.setProperty('--bg',H[k][2]);p.style.setProperty('--fg',H[k][3]||'var(--ink)');const e=$('.hstx',p);e.style.fontSize='';e.innerHTML=span(k);const m=W/e.offsetWidth;e.style.fontSize=(innerWidth<=700?Math.max(.74,Math.min(1,m*.93)):Math.max(.8,Math.min(1.06,m)))+'em'};
+const fill=(p,k)=>{p.style.setProperty('--bg',H[k][2]);p.style.setProperty('--tx',`url(/a/paper/${PA[k]}.webp)`);p.style.setProperty('--fg',H[k][3]||'var(--ink)');const e=$('.hstx',p);e.style.fontSize='';e.innerHTML=span(k);const m=W/e.offsetWidth;e.style.fontSize=(innerWidth<=700?Math.max(.74,Math.min(1,m*.93)):Math.max(.8,Math.min(1.06,m)))+'em'};
 const rest=()=>em*(innerWidth<=700?.35:.32)*(hov?1.45:1);
 // Fold the top sheet along a line d px in from its bottom left corner. The far side is mirrored over the line, like paper
 const sync=()=>{if(fly.parentNode===h)fly.style.transform=s.style.transform};addEventListener('scroll',()=>requestAnimationFrame(()=>requestAnimationFrame(sync)),{passive:true});
@@ -968,7 +979,7 @@ s.addEventListener('pointerdown',e=>{if(busy||e.button)return;if(e.pointerType==
 s.addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;if(e.pointerType==='mouse'&&!e.buttons)return letgo();const dx=e.clientX-grab.x,dy=e.clientY-grab.y;grab.m=Math.max(grab.m,Math.hypot(dx,dy));if(grab.m<6)return;lift();fold(Math.max(em*.08,grab.d+dx*.8-dy*.12));if(D>w*.42){free();next()}});
 s.addEventListener('pointerup',letgo);s.addEventListener('lostpointercapture',letgo);s.addEventListener('pointercancel',()=>{if(free())to(rest(),420,back,drop)});
 for(const e of[s,nx]){e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){hov=1;busy||grab||to(rest(),260,back,drop)}});e.addEventListener('pointerleave',()=>{hov=0;busy||grab||to(rest(),260,back,drop)})}
-{const p=tear(9),q=tear(8);for(const e of[$('.sh',s),...$$('.lip',s),jag])e.style.clipPath=p;for(const e of $$('.face',s))e.style.clipPath=q}
+{const p=tear(9),q=tear(8);for(const e of[$('.sh',s),...$$('.lip',s),jag])e.style.clipPath=p;for(const e of $$('.face,.tex',s))e.style.clipPath=q}
 const flick=()=>{if(n||busy||grab||hov||scrollY>innerHeight*.6)return;to(rest()*1.7,300,soft,()=>to(rest(),420,back,drop))};
 layout();document.fonts.ready.then(layout);{let lw=0;new ResizeObserver(()=>{const v=h.offsetWidth;if(v&&v!==lw)layout();lw=v}).observe(h)}setTimeout(()=>{if(!n&&!busy){press();flick()}},2600);setTimeout(flick,6500)}
 
