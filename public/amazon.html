@@ -122,9 +122,9 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 .tag b{white-space:nowrap;font-family:"DM Sans Heavy",var(--body);font-weight:800;border:1px solid var(--ink);border-radius:99px;padding:10px 12px 9px}.tag b:last-of-type{margin-right:6px}.tag>b:last-of-type:has(+span){margin-right:0}.tag span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.grid article:nth-child(even){top:0}.work{padding-bottom:90px}article:nth-child(even) .cap{margin-left:0}}
 
-.pt{background:#e4ff6b}.pt .rcs{inset:0;filter:drop-shadow(0 .5cqw .6cqw #0003) drop-shadow(-1cqw 2.2cqw 3cqw #0005)}
-.rc{left:52%;top:-8%;width:41%;height:80%;display:flex;flex-direction:column;justify-content:flex-end;background:#fff;rotate:4deg;padding:0 3.6cqw 9cqw;clip-path:polygon(0 0,100% 0,100% 98%,94% 100%,88% 98%,82% 100%,76% 98%,70% 100%,64% 98%,58% 100%,52% 98%,46% 100%,40% 98%,34% 100%,28% 98%,22% 100%,16% 98%,10% 100%,4% 98%,0 100%)}
-.rc span{position:static;display:flex;justify-content:space-between;font:3.1cqw/2.14 var(--type);text-transform:uppercase;border-bottom:1px dashed #0004}
+.pt{background:#e4ff6b}.pt .rcs{left:57.5%;top:-8%;width:38.5%;height:102%;rotate:4deg}.pt .rcs i{inset:0 0 1.8%;background:#fff;box-shadow:0 .5cqw 1.2cqw #0003,-1.2cqw 2.6cqw 5cqw #0004}
+.rc{inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:#fff;padding:0 3.2cqw 9cqw;clip-path:polygon(0 0,100% 0,100% 98%,94% 100%,88% 98%,82% 100%,76% 98%,70% 100%,64% 98%,58% 100%,52% 98%,46% 100%,40% 98%,34% 100%,28% 98%,22% 100%,16% 98%,10% 100%,4% 98%,0 100%)}
+.rc span{position:static;display:flex;justify-content:space-between;font:3.1cqw/2.45 var(--type);text-transform:uppercase;border-bottom:1px dashed #0004}
 .rc em{position:static;font-style:normal}
 .am{background:var(--ink);color:#fff}
 .sz{display:flex;gap:2.4cqw;left:7%;bottom:7%}
@@ -144,9 +144,9 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 <section class="work wrap" id="work"><h2 class="ink">Selected work</h2>
 <div class="grid">
 
-<article><div class="post pt"><p class="big ink" style="left:5%;top:7%;font-size:27cqw">Pan</p><p class="big ink" style="left:5%;top:69.5%;font-size:33cqw">tree</p>
-<div class="rcs"><div class="rc" data-drop><span>bananas <em>day 1</em></span><span>oat milk <em>day 1</em></span><span>eggs <em>day 1</em></span><span>bananas <em>day 7</em></span><span>coffee <em>day 9</em></span><span style="position:relative">bananas <em>day 13</em><svg class="pen" style="left:-7.5%;top:-17%;width:115%;height:130%" viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" stroke-width="1.6" d="M14 4C40-1.4 82 0 95 6.6 104 16 60 20.6 28 18.6-6 16.6-4 6 24 2.6"/></svg></span><span>oat milk <em>day 15</em></span></div></div>
-<p class="t" style="left:6%;top:33%;width:36%">bananas, every six days or so. that gap is the data.</p></div>
+<article><div class="post pt"><p class="big ink" style="left:5%;top:6.5%;font-size:24cqw"><span class="ln">Pan-</span><span class="ln">tree</span></p>
+<div class="rcs" data-drop><i></i><div class="rc"><span>bananas <em>day 1</em></span><span>oat milk <em>day 1</em></span><span>eggs <em>day 1</em></span><span>bananas <em>day 7</em></span><span>coffee <em>day 9</em></span><span style="position:relative">bananas <em>day 13</em><svg class="pen" style="left:-8.5%;top:-17%;width:117%;height:130%" viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" stroke-width="1.6" d="M14 4C40-1.4 82 0 95 6.6 104 16 60 20.6 28 18.6-6 16.6-4 6 24 2.6"/></svg></span><span>oat milk <em>day 15</em></span></div></div>
+<p class="t" style="left:6%;bottom:6%;width:40%">bananas, every six days or so. that gap is the data.</p></div>
 <a class="go" href="/pantree" aria-label="Read the PanTree case study"></a>
 <div class="cap"><h3><a href="/pantree">PanTree</a></h3><p>A pantry app that reads your receipts and works out what you’re about to run out of, so groceries stop being a thing you plan.</p><div class="tag"><b>Product Design</b><b>Brand Design</b><span><b>Agentic AI</b>2026</span></div><a class="read" href="/pantree">Read the case study</a></div></article>
 
@@ -929,7 +929,7 @@ const frame=()=>{q=0;const y=rm.matches?0:scrollY,vh=innerHeight;
  if(rm.matches)return;
  const m=e=>{const r=e.parentNode.getBoundingClientRect();return(r.top+r.height/2-vh/2)/vh};
  const lp=Math.max(0,Math.min(1,(.42-m(lift))/.5)),le=lp*lp*(3-2*lp);lift.style.transform=`translate(${le*38}cqw,${le*-3}cqw) rotate(${le*8}deg)`;
- spin.style.transform=`rotate(${m(spin)*-70}deg)`;drop.style.transform=`translateY(${Math.max(-42,Math.min(-11,-11-m(drop.parentNode)*34))}%)`;
+ spin.style.transform=`rotate(${m(spin)*-70}deg)`;drop.style.transform=`translateY(${Math.max(-42,Math.min(-11,-11-m(drop)*34))}%)`;
 };
 const ask=()=>{q||=requestAnimationFrame(frame)};
 addEventListener('scroll',ask,{passive:true});rm.addEventListener('change',ask);
