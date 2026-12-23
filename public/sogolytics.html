@@ -106,7 +106,7 @@ h1{position:relative;font:900 11.4vw/.82 var(--main);text-transform:uppercase;ma
 .post{position:relative;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;background:var(--paper);box-shadow:0 3px 5px #0003,0 24px 40px -14px #0008;transition:rotate .35s cubic-bezier(.2,1.4,.4,1),scale .35s cubic-bezier(.2,1.4,.4,1)}
 article:nth-child(odd) .post{rotate:-.8deg}article:nth-child(even) .post{rotate:.7deg}
 article .post:hover{rotate:0deg;scale:1.015}
-.post *{position:absolute;margin:0}.post .ln{position:static;display:block}
+.post *{position:absolute;margin:0}.post .ln,.post br{position:static}.post .ln{display:block}
 .post .big{font:900 40cqw/.8 var(--main);text-transform:uppercase;white-space:nowrap}
 /* room around the letters so the worn-ink mask never trims them */.post .big.ink{width:max-content;padding:.14em;margin:-.14em}
 .post .t{font:3.6cqw/1.4 var(--type);text-transform:uppercase}
@@ -161,7 +161,7 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 <div class="stw ink"></div><svg class="cap2" viewBox="-60 -60 120 120"><circle r="28.5" fill="#0b0b0b"/><circle r="27.4" fill="#f4f4f1"/><g fill="#0b0b0b" font-family="DM Sans,Arial" font-weight="600" font-size="4.1" text-anchor="middle"><text y="-1">DIDN’T</text><text y="4.4">BUDGE.</text></g></svg>
 <svg class="pen" viewBox="-60 -60 120 120"><path pathLength="1" stroke-width="1.5" d="M-22 -39.5C4 -52 38 -38 44.5 -8 51 26 22 47 -6 45.5 -36 43 -50 14 -44 -13 -40 -31 -20 -44 6 -45.5"/></svg></div>
 <div class="phn" data-lift aria-hidden="true"><span>brb</span></div>
-<p class="t" style="left:6%;bottom:4%;width:15%">3.5 lb,<br>solid<br>steel.</p></div>
+<p class="t" style="left:6%;bottom:4%;width:15%"><span class="ln">3.5 lb, </span><span class="ln">solid </span><span class="ln">steel.</span></p></div>
 <a class="go" href="/still" aria-label="Read the STILL case study"></a>
 <div class="cap"><h3><a href="/still">STILL, for ōbasis</a></h3><p>A steel charging dock whose first Kickstarter stopped at 30%. I was the Project Manager on the relaunch, and redesigned the page, the pricing and the 30-day plan.</p><em>Class project at NYIT. Product by ōbasis.</em><div class="tag"><b>Project Management</b><span><b>Campaign Relaunch Planning</b>2026</span></div><a class="read" href="/still">Read the case study</a></div></article>
 
@@ -175,9 +175,9 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 <a class="go" href="/hinge" aria-label="Read the Hinge case study"></a>
 <div class="cap"><h3><a href="/hinge">Rating Hinge</a></h3><p>One week with a dating app, strictly professional. I scored Hinge against Nielsen’s ten usability heuristics. It did well, but consistency let it down.</p><em>Personal project, not affiliated with Hinge. <a href="https://www.behance.net/gallery/152890323/Heuristic-Evaluation-Hinge-UX-Case-Study">See it on Behance</a></em><div class="tag"><span><b>Heuristic Evaluation</b>2022</span></div><a class="read" href="/hinge">Read the case study</a></div></article>
 
-<article><div class="post so"><p class="big ink" style="left:5%;top:7%;font-size:27cqw">Survey<br>says</p>
+<article><div class="post so"><p class="big ink" style="left:5%;top:7%;font-size:27cqw"><span class="ln">Survey </span><span class="ln">says</span></p>
 <svg style="left:7%;top:49%;width:86%" viewBox="0 0 100 50" aria-hidden="true"><g fill="none" stroke="#0b0b0b" stroke-width="1.3"><path d="M1 1h8v8H1zM1 16h8v8H1zM1 31h8v8H1z"/></g><g fill="#0b0b0b" font-family="DM Sans,Arial" font-weight="600" font-size="5"><text x="14" y="7">THE WEBSITE</text><text x="14" y="22">THE DESIGN SYSTEM</text><text x="14" y="37">THE PRODUCT</text></g></svg>
-<svg class="pen" style="left:7%;top:47%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><svg class="pen" style="left:7%;top:57.3%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><svg class="pen" style="left:7%;top:67.6%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><p class="big" style="right:5%;bottom:5%;font-size:14.5cqw;line-height:.84;text-align:right;color:var(--pen)">All of<br>the above</p></div>
+<svg class="pen" style="left:7%;top:47%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><svg class="pen" style="left:7%;top:57.3%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><svg class="pen" style="left:7%;top:67.6%;width:15%;height:8%" viewBox="0 0 60 50"><path pathLength="1" stroke-width="7" d="M6 26 20 42 56 2"/></svg><p class="big" style="right:5%;bottom:5%;font-size:14.5cqw;line-height:.84;text-align:right;color:var(--pen)"><span class="ln">All of </span><span class="ln">the above</span></p></div>
 <a class="go" href="/sogolytics" aria-label="Read the Sogolytics case study"></a>
 <div class="cap"><h3><a href="/sogolytics">Sogolytics</a></h3><p>Survey software, end to end: the website, the product workflows and the Figma design system. One design system turned into eight page templates, and as a team we got survey completion up 15%.</p><div class="tag"><b>Website and Product Design</b>Dec 2022 to Jul 2025</div><a class="read" href="/sogolytics">Read the case study</a></div></article>
 
