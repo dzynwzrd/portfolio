@@ -990,7 +990,7 @@ $$('.sz button').forEach(b=>b.addEventListener('click',()=>{$$('.sz button').for
 // TouchDesigner clips: play in view, tap for the next one
 const tds=[$('#tdw'),$('#tdt'),$('#tds'),$('#tdp')];let tdi=0,tdon=false;const tdm=$('#tdm'),tdv=$('#tdt'),tdq=on=>{tdv.muted=!on;tdm.setAttribute('aria-pressed',on);$('span',tdm).textContent=on?'Turn the sound off':'Turn the sound on'};
 tdm.onclick=()=>{const on=tdv.muted;if(on)dispatchEvent(new Event('hush'));tdq(on);if(on){tdv.currentTime=0;tdv.play().catch(()=>tdq(false))}};addEventListener('hashchange',()=>tdq(false));
-const tdt=['Watercolor Splash','Tulips - Particle System','The Sun','Patterns Of Life/Refractipatterns'],tdgo=()=>{if($('#tdn').textContent!==tdt[tdi])$('#tdn').textContent=tdt[tdi];tds.forEach((v,i)=>{v.hidden=i!==tdi;$('.au .big').style.visibility=tdi?'hidden':'';tdon&&i===tdi&&(!rm.matches||!v.muted)?v.play().catch(()=>{}):v.pause()});if(!tdon||tds[tdi]!==tdv)tdq(false);tdm.hidden=tds[tdi]!==tdv};
+const tdt=['Watercolor Splash','Tulips - Particle System','The Sun','Refractipatterns'],tdgo=()=>{if($('#tdn').textContent!==tdt[tdi])$('#tdn').textContent=tdt[tdi];tds.forEach((v,i)=>{v.hidden=i!==tdi;$('.au .big').style.visibility=tdi?'hidden':'';tdon&&i===tdi&&(!rm.matches||!v.muted)?v.play().catch(()=>{}):v.pause()});if(!tdon||tds[tdi]!==tdv)tdq(false);tdm.hidden=tds[tdi]!==tdv};
 $('#tdb').onclick=()=>{tdq(false);tdi=(tdi+1)%tds.length;tdgo()};new IntersectionObserver(e=>{tdon=e[0].isIntersecting;tdgo()},{threshold:.2}).observe($('#tdb'));
 // Coming soon poster: the paint runs when you scroll to it, and touching it leaves a print
 // Type Casting card: the word auditions in a new look on every tap
