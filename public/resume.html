@@ -15,6 +15,9 @@
 <link rel="preload" href="/a/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/a/fonts/dm-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/a/fonts/dm-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* a refresh on the home page starts at the top, not back at the last section */
+if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'&&/^(#(top|home|work|play|about|contact))?$/.test(location.hash)&&!/^\/[a-z]+$/.test(location.pathname)){try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+const up=()=>scrollTo({top:0,behavior:'instant'});addEventListener('DOMContentLoaded',up);addEventListener('load',()=>{up();setTimeout(()=>{try{history.scrollRestoration='auto'}catch(_){}},600)})}</script>
 <style>
 @font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:block;src:url(/a/fonts/barlow-400.woff2)}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:block;src:url(/a/fonts/barlow-500.woff2)}
