@@ -34,15 +34,16 @@
 --wall:#cacac8;--paper:#f4f4f1;--ink:#0b0b0b;--pop:#f2c21b;--pen:#d8211b}
 *{box-sizing:border-box;min-width:0;letter-spacing:-.02em}
 html.nf{--film:url(/a/film.webp)}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--wall) url(/a/concrete.webp);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+/* The page itself keeps plain scrolling, so tapping the top of an iPhone screen goes back to the top. Sideways overflow is trimmed one level down */
+html{scroll-padding-top:24px}html.sm{scroll-behavior:smooth}body>*{overflow-x:clip}
+body{margin:0;background:var(--wall) url(/a/concrete.webp);color:var(--ink);font:400 17px/1.55 var(--body)}
 a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 .wrap{max-width:1320px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
 h1,h2,h3,p{margin:0}
 h2{font:900 clamp(44px,8vw,112px)/.88 var(--main);text-transform:uppercase;}
 .ink{-webkit-mask:url(/a/ink.webp) 0 0/900px;mask:url(/a/ink.webp) 0 0/900px}
 .pen{position:absolute;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round;overflow:visible;pointer-events:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html.sm{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .fw nav,.fw h1,.fw .intro,.fw .case header>*{visibility:hidden}
 </style>
 <script>
@@ -1017,6 +1018,8 @@ const go=b=>{if(b.busy||rm.matches)return;b.busy=1;Promise.allSettled(act[b.data
 $$('button',tw).forEach(b=>{b.onclick=()=>go(b);b.onpointerenter=e=>{e.pointerType==='mouse'&&go(b)}});
 const lx=$('#tlx'),im=$('img',lx);$('#type-view').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const q=$('img',b),f=`/a/type/${b.dataset.f}.webp`,hi=new Image();im.width=q.width*2;im.height=q.height*2;im.src=q.currentSrc||q.src;im.alt=q.alt;hi.onload=()=>{im.width=hi.naturalWidth;im.height=hi.naturalHeight;im.src=f};hi.src=f;lx.showModal()});lx.onclick=()=>lx.close()}
 // Art and music, held in balance
+// Smooth scrolling only while a menu link is taking you somewhere
+{let t;addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey)return;const d=document.documentElement;d.classList.add('sm');clearTimeout(t);t=setTimeout(()=>d.classList.remove('sm'),1200)},true)}
 // Heavy things load when you get close to them, not when the page opens
 const near=(els,fn)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);fn(e.target)}}),{rootMargin:'1200px 0px'});els.forEach(e=>o.observe(e))};
 near(new Set($$('video[data-poster]').map(v=>v.parentElement)),b=>$$('video[data-poster]',b).forEach(v=>{v.poster=v.dataset.poster}));
