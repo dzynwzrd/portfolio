@@ -273,7 +273,7 @@ p,li,dd,q,blockquote,.lede{text-wrap:balance}@media(max-width:700px){.lede,.intr
 .ch h1:focus{outline:0}.ch h1{font:900 clamp(62px,11.6vw,176px)/.8 var(--main);margin:0;}
 .ch .ph{max-width:390px;margin:0 auto -22%;rotate:3deg}
 .fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:clamp(30px,4vw,54px) 0 clamp(40px,5vw,76px)}
-.fx div{border-top:2px solid var(--ink);padding-top:10px}.fx dt{font:600 13px/1.3 var(--body);text-transform:uppercase;}.fx dd{margin:4px 0 0;font-size:17px;line-height:1.4}
+.fx div{border-top:2px solid var(--ink);padding-top:10px}.fx dt{font:600 13px/1.3 var(--body);text-transform:uppercase;}.fx dd{margin:12px 0 0;font-size:17px;line-height:1.4}
 @media(max-width:760px){.chg{grid-template-columns:minmax(0,1fr)}.ch .ph{max-width:270px;margin-top:8px}.fx{margin-bottom:24px}}
 </style>
 <div id="pantree-view" class="case" data-title="PanTree by Yash Shetty">
@@ -1079,7 +1079,7 @@ const nm=d=>d<=31?`Oct ${d}`:`Nov ${d-31}`,upd=()=>{const a=[...on].sort((x,y)=>
 D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;on.has(d)?on.delete(d):on.add(d);upd()});
 $('#calreset').onclick=()=>{on=new Set(start);upd()};upd();
 // Keep the last two words of any copy together
-const tie=e=>{const w=document.createTreeWalker(e,4);let n,l;while(n=w.nextNode()){if(n.data.trim())l=n;n.data=n.data.replace(/\S*-\S+/g,m=>m.length<18?m.replace(/-(?=\S)/g,'-\u2060'):m)}if(!l)return;const a=l.data.trim().split(/\s+/),z=[a.pop()];const hd=e.matches('h1,h2,h3');while(a.length>1&&z.length<(hd?2:4)&&z.join(' ').length<15)z.unshift(a.pop());l.data=(/^\s/.test(l.data)?' ':'')+[...a,z.length>1||!a.length?z.join('\u00a0'):z[0]].join(' ')};
+const tie=e=>{const w=document.createTreeWalker(e,4);let n,l;while(n=w.nextNode()){if(n.data.trim())l=n;n.data=n.data.replace(/\S*-\S+/g,m=>m.length<18?m.replace(/-(?=\S)/g,'-\u2060'):m)}if(!l)return;const a=l.data.trim().split(/\s+/),z=[a.pop()];const hd=e.matches('h1,h2,h3');while(a.length>1&&z.length<(hd?2:4)&&z.join(' ').length<15&&(!e.matches('dd')||(a.at(-1)+' '+z.join(' ')).length<21))z.unshift(a.pop());l.data=(/^\s/.test(l.data)?' ':'')+[...a,z.length>1||!a.length?z.join('\u00a0'):z[0]].join(' ')};
 document.querySelectorAll('p,li:not(#voi li),#voi span,dd,q,h2,h3,blockquote,.ch h1,.lgd li,.chp span:first-child').forEach(tie);
 for(const e of document.querySelectorAll('[aria-live] p,p[aria-live],#hmt')){const o=new MutationObserver(()=>{o.disconnect();tie(e);o.observe(e,{childList:true,characterData:true,subtree:true})});o.observe(e,{childList:true,characterData:true,subtree:true})}
 // Which page to show: #pantree, #amazon, #numo, #hinge, #still and #sogolytics are case studies, anything else is home
