@@ -215,7 +215,7 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 .keyr{flex:none;padding:0 clamp(16px,3.4vw,48px) 0 clamp(36px,4.4vw,60px)}.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(4px,.6vw,9px)}
 .keys button{height:46px;padding:0;border:1px solid #ffffff24;border-radius:99px;background:linear-gradient(#ffffff2b,#ffffff0d 46%,#ffffff14);-webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff47,inset 0 -9px 14px -9px #ffffff2e,0 5px 14px #0000006b;color:#f4f4f1;font:800 20px/1 var(--main);letter-spacing:-.02em;cursor:pointer;transition:scale .15s}
 .keys button:not([aria-pressed=true]):hover{background:linear-gradient(#ffffff42,#ffffff1f 46%,#ffffff29)}.keys button:active{scale:.95}
-.keys [aria-pressed=true]{border-color:#ffffff59;background:linear-gradient(#ffffff80,#fff0 48%,#ffffff26),var(--k);box-shadow:inset 0 1px 0 #ffffffb3,inset 0 -9px 14px -9px #ffffff80,0 4px 20px -4px var(--k);color:#0b0b0b}.keys button:focus-visible{outline:2px solid #f4f4f1;outline-offset:2px}
+.keys [aria-pressed=true]{border-color:var(--k);background:var(--k);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#0b0b0b;rotate:-4deg}.keys button:focus-visible{outline:2px solid #f4f4f1;outline-offset:2px}
 .hm canvas{width:100%;height:clamp(210px,22vw,290px);touch-action:pan-y;cursor:crosshair}.hm canvas.strumin{cursor:none}.gtrpick{position:fixed;overflow:visible;left:0;top:0;z-index:60;pointer-events:none;visibility:hidden}.gtrpick.on{visibility:visible}.gtrpick div{position:absolute;left:0;top:0;transform-origin:0 0}.gtrpick span{position:absolute;left:0;top:0;transform-origin:0 0}.gtrpick img{position:absolute;max-width:none}.gtrpick span:not(.up) img+img,.gtrpick .up img:first-child{visibility:hidden}
 .hm ol{list-style:none;margin:0;padding:0 clamp(16px,3.4vw,48px) 0 clamp(36px,4.4vw,60px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,26px)}
 .hm li>*{display:block;width:100%;border:0;background:none;color:inherit;font:700 clamp(16px,1.5vw,20px)/1.2 var(--main);text-align:left;text-decoration:none;padding:0;cursor:pointer}
@@ -960,7 +960,7 @@ const posters=[
 {f:'inferno',t:'Inferno',r:1.3333},
 {f:'space',t:'Space between us',r:1.3333},
 {f:'consume',t:'Consume more than you create',r:1.2938},
-{f:'believe',t:'Believe',r:1.2938},
+{f:'kid',t:'You’re gonna go far, kid',r:1.333},
 {f:'same',t:'Is it the same for you?',r:1.2938},
 {f:'keemat',t:'Jeene ki yahi keemat',r:1.2936},
 {f:'great',t:'Go for the great',r:1.2938}];
@@ -1112,15 +1112,15 @@ const track=e=>{if(e.pointerType!=='mouse')return;drop();pk.style.transform=`tra
 // each key is an open chord, and each one brings its own pick, after ones guitarists have really used
 // m: size of the two pictures (tip down, tip up) and where the tip is, in px
 const KEYS={
-C:{f:[0,3,2,0,1,0],c:'#ff5a50',n:'House pick',m:[[62.7,75.9,24.7,69.5],[65.1,71.9,16.0,0.2]]},
-A:{f:[0,0,2,2,2,0],c:'#f0a03c',n:'Tortoiseshell, old school',m:[[62.7,75.9,24.7,69.5],[65.1,71.9,16.0,0.2]]},
-G:{f:[3,2,0,0,0,3],c:'#cfd8df',n:'A sixpence, like Brian May',m:[[66.1,67.1,33.4,60.0],[68.5,64.7,29.2,0.3]]},
+C:{f:[0,3,2,0,1,0],c:'#e8483d',n:'House pick',m:[[62.7,75.9,24.7,69.5],[65.1,71.9,16.0,0.2]]},
+A:{f:[0,0,2,2,2,0],c:'#cf8330',n:'Tortoiseshell, old school',m:[[62.7,75.9,24.7,69.5],[65.1,71.9,16.0,0.2]]},
+G:{f:[3,2,0,0,0,3],c:'#c9c8c1',n:'A sixpence, like Brian May',m:[[66.1,67.1,33.4,60.0],[68.5,64.7,29.2,0.3]]},
 E:{f:[0,2,2,1,0,0],c:'#f2c21b',n:'Small and sharp, for jazz',m:[[46.8,57.3,18.1,50.7],[47.8,53.6,11.6,0.2]]},
-D:{f:[2,0,0,2,3,2],c:'#7fdcd3',n:'Big pearl triangle',m:[[80.0,81.0,33.2,74.4],[82.4,76.3,23.3,0.3]]},
-F:{f:[1,3,3,2,1,1],c:'#b48cff',n:'Chunky acrylic',m:[[63.4,76.6,24.7,70.0],[65.4,72.9,16.2,0.3]]},
-B:{f:[2,2,4,4,4,2],c:'#e2b184',n:'Carved wood',m:[[57.6,73.9,22.5,67.5],[59.7,69.8,14.3,0.2]]},
-Am:{f:[0,0,2,2,1,0],c:'#a9e34b',n:'Grippy nylon',m:[[63.4,76.3,24.8,69.7],[65.4,72.2,16.0,0.2]]},
-Em:{f:[0,2,2,0,0,0],c:'#7fa8ff',n:'Felt, for soft strums',m:[[66.4,80.0,26.1,74.1],[68.5,75.9,17.6,0.3]]}};
+D:{f:[2,0,0,2,3,2],c:'#5fb3aa',n:'Big pearl triangle',m:[[80.0,81.0,33.2,74.4],[82.4,76.3,23.3,0.3]]},
+F:{f:[1,3,3,2,1,1],c:'#957bc9',n:'Chunky acrylic',m:[[63.4,76.6,24.7,70.0],[65.4,72.9,16.2,0.3]]},
+B:{f:[2,2,4,4,4,2],c:'#c4915f',n:'Carved wood',m:[[57.6,73.9,22.5,67.5],[59.7,69.8,14.3,0.2]]},
+Am:{f:[0,0,2,2,1,0],c:'#8bb23a',n:'Grippy nylon',m:[[63.4,76.3,24.8,69.7],[65.4,72.2,16.0,0.2]]},
+Em:{f:[0,2,2,0,0,0],c:'#6187cf',n:'Felt, for soft strums',m:[[66.4,80.0,26.1,74.1],[68.5,75.9,17.6,0.3]]}};
 let now,ready=false;const src=(n,d)=>`/a/picks/${n.toLowerCase()}${d}.webp`,dress=()=>ready&&[...pks.children].forEach((e,d)=>{const[w,h,x,y]=KEYS[now].m[d];e.src=src(now,d);e.style.cssText=`width:${w}px;height:${h}px;left:${-x}px;top:${-y}px`});near([$('#tug')],()=>{ready=true;dress();setTimeout(()=>{for(const n in KEYS)for(const d of[0,1])new Image().src=src(n,d)},2500)});
 const key=n=>{const K=KEYS[n];F=[40,45,50,55,59,64].map((m,i)=>440*2**((m+K.f[i]-69)/12));glow=K.c;now=n;dress();$$('#keys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===n))};
 $('#keys').innerHTML=Object.keys(KEYS).map(n=>`<button data-k="${n}" style="--k:${KEYS[n].c}" aria-label="${n.replace('m',' minor')}" title="${KEYS[n].n}">${n}</button>`).join('');key('C');
