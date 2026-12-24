@@ -315,14 +315,18 @@ const now=()=>{document.getElementById('sld').textContent=new Date().toLocaleStr
 const say={name:'Your name goes here.',email:'That email doesn’t look right.',note:'Give me something to go on.'};
 const er=(e,on)=>{e.setAttribute('aria-invalid',on);let m=e.parentNode.querySelector('.er');if(!on){m&&m.remove();return}if(!m){m=document.createElement('p');m.className='er';m.id='er-'+e.name;e.after(m);e.setAttribute('aria-describedby',m.id)}m.textContent=say[e.name]};
 f.addEventListener('input',e=>e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim()&&e.target.validity.valid&&er(e.target,false));
+// cmd+click (ctrl on Windows): a dry run. Prints and tears, sends nothing, keeps whatever is typed
+const drop=[{transform:'none',offset:0,easing:'ease-out'},{transform:'translateY(7px) rotate(-1deg)',offset:.12},{transform:'translate(-6px,16px) rotate(-7deg)',offset:.42,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate(-60px,105vh) rotate(-26deg)',offset:1}],kp=k.querySelector('p'),kt=kp.textContent;
+go.addEventListener('click',async e=>{if(!(e.metaKey||e.ctrlKey))return;e.preventDefault();if(go.disabled)return;no.hidden=true;go.disabled=true;go.textContent='Printing…';SND.print(6,150);await new Promise(z=>setTimeout(z,900));go.disabled=false;go.textContent='Print & send';
+ const end=()=>{kp.textContent='Just a test run. Nothing was sent.';b.classList.add('gone');k.hidden=false};if(still.matches)return end();SND.tear();b.animate(drop,{duration:1600}).onfinish=end});
 f.addEventListener('submit',async e=>{e.preventDefault();if(go.disabled)return;no.hidden=true;const bad=[...f.querySelectorAll('label input,label textarea')].filter(i=>{const x=!i.value.trim()||!i.validity.valid;er(i,x);return x});if(bad.length){bad[0].focus();return}
- const done=()=>{b.classList.add('gone');k.hidden=false;f.reset()};document.activeElement.blur();
+ const done=()=>{kp.textContent=kt;b.classList.add('gone');k.hidden=false;f.reset()};document.activeElement.blur();
  if(KEY&&!f.elements.botcheck.checked){go.disabled=true;go.textContent='Printing…';SND.print(3,150);const pr=setInterval(()=>SND.print(3,150),450),t0=Date.now();let ok=false;const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000),v=n=>f.elements[n].value.trim();
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'New note from '+v('name'),from_name:'yashshetty.com',name:v('name'),email:v('email'),message:v('note')})});ok=r.ok&&(await r.json()).success===true}catch(_){}
   clearTimeout(tm);if(ok)await new Promise(z=>{const d=Date.now()-t0;setTimeout(z,Math.max(2,Math.ceil(d/450))*450-d-20)});clearInterval(pr);go.disabled=false;go.textContent='Print & send';if(!ok){no.hidden=false;return}}
  if(!KEY&&!SND.off){go.disabled=true;go.textContent='Printing…';SND.print(6,150);await new Promise(z=>setTimeout(z,900));go.disabled=false;go.textContent='Print & send'}
  if(still.matches)return done();SND.tear();
- b.animate([{transform:'none',offset:0,easing:'ease-out'},{transform:'translateY(7px) rotate(-1deg)',offset:.12},{transform:'translate(-6px,16px) rotate(-7deg)',offset:.42,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate(-60px,105vh) rotate(-26deg)',offset:1}],{duration:1600}).onfinish=done});
+ b.animate(drop,{duration:1600}).onfinish=done});
 k.querySelector('button').onclick=()=>{k.hidden=true;b.classList.remove('gone');SND.print(14,72);still.matches||b.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1008,easing:'steps(14)'});f.elements.name.focus({preventScroll:true})}}</script><!--/slip--></div></div></section>
 <style>/* small caps labels */.intro p+p,.post .t,.post .rc span,.cov,.by,footer{}.post .t,.post .rc span{font-weight:600}.intro p+p,.cov,.by,.by *,footer{font-weight:400}@media(max-width:700px){.by{font-size:12px}}</style>
 </main>
