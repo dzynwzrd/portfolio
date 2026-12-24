@@ -205,6 +205,12 @@ article:has(.go):hover .post{rotate:0deg;scale:1.015}
 .col{display:flex;flex-direction:column;width:var(--c);height:max-content;flex:none;animation:up 70s linear infinite;will-change:transform}
 .col:nth-child(even){animation-direction:reverse;animation-duration:85s}#cols.two .col{animation-duration:95s}
 @keyframes up{to{transform:translateY(-50%)}}
+#big.on{grid-template:minmax(0,1fr) auto/minmax(0,1fr);justify-items:center}
+#big .wlbl{display:block;position:relative;z-index:1;width:min(88%,400px);margin:-34px 0 0 22%;rotate:1.2deg;filter:drop-shadow(0 6px 10px #0008);text-align:left}
+#big .wlbp{display:block;padding:20px 22px 21px;color:#0b0b0b;background:linear-gradient(#f6f6f3b8,#f6f6f3b8),url(/a/paper/crumple.webp) center/cover}
+#big .wlbp b{display:block;font:800 25px/1.05 var(--main);letter-spacing:-.02em;text-wrap:balance}
+#big .wlbp span{display:block;margin-top:7px;font:400 16px/1.42 var(--body);letter-spacing:-.02em;text-wrap:pretty}
+@media(hover:hover) and (pointer:fine){.po::after{content:attr(data-t);position:absolute;left:0;bottom:10px;max-width:calc(100% - 10px);box-sizing:border-box;padding:6px 9px 7px;background:#f4f4f1;color:#0b0b0b;font:800 16px/1.05 var(--main);letter-spacing:-.02em;text-align:left;rotate:-1.5deg;opacity:0;translate:-8px 0;transition:opacity .15s,translate .2s;pointer-events:none}.po{position:relative}.po:hover::after,.po:focus-visible::after{opacity:1;translate:0 0}}
 #cols:hover .col,#cols:focus-within .col,.tug.open .col{animation-play-state:paused}
 .po{display:block;width:100%;margin-bottom:var(--g);border:0;padding:0;background:none;cursor:zoom-in;box-shadow:0 1px 2px #0005,0 8px 14px -6px #0007;transition:scale .25s cubic-bezier(.2,1.4,.4,1)}
 .po:hover{scale:1.04;position:relative;z-index:1}
@@ -960,7 +966,7 @@ p,li,dd,q,blockquote,.lede{text-wrap:balance}@media(max-width:700px){.lede,.intr
 @media(min-width:1500px){#hinge-view .rate li h3{font-size:48px}}@media(min-width:1300px){#still-view .ch h1{font-size:min(8.4vw,128px)}}.cov{position:relative;text-align:center;line-height:1.3;container-type:inline-size}.csn{position:absolute;inset:0;overflow:hidden;background:#f6f5f1 url(/a/paper/crumple.webp) 50%/170%;background-blend-mode:soft-light;color:var(--ink);text-align:left;display:grid;align-content:end;gap:4.4cqw;padding:6.5cqw}.csn b{display:flex;align-items:center;font:900 36.5cqw/.72 var(--main);height:.8em;margin:-.04em 0;-webkit-mask:url(/a/ink.webp) 0 0/420px;mask:url(/a/ink.webp) 0 0/420px}.csn b:last-child{justify-content:space-between}.csn svg{position:relative;top:.045em;width:.69em;height:.69em;flex:none}.csn svg+svg{margin-left:-.02em}[aria-pressed=true] .csn svg{animation:rpm 1.8s linear infinite}@keyframes rpm{to{rotate:360deg}}.cov i{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--pen);transform-origin:0 0;transform:scaleX(var(--k,0))}.plb{position:absolute;right:0;top:0;width:clamp(34px,24%,46px);aspect-ratio:1;background:var(--pen);fill:#fff}.plb .b,[aria-pressed=true] .plb .a{display:none}[aria-pressed=true] .plb .b{display:inline}#songs a.spo{width:max-content;font:400 14px/1.4 var(--type);color:#d2d2cd;text-decoration:underline;text-underline-offset:.25em;padding:4px 0 14px}#songs a.spo:hover{color:#fff}.sn small{display:block;font:400 14px/1.4 var(--type);margin-top:4px;color:#d2d2cd}@media(max-width:700px){#tug{height:800px!important}.hm canvas{height:132px;flex:none}.hm{gap:14px}#songs li>*{display:block}#songs .cov{width:104px;font-size:12px;margin-bottom:8px}#songs .sn{font-size:18px}#contact .links{column-gap:18px}.csn b{font-size:35cqw}#songs{gap:18px!important;padding-bottom:24px}}
 @media(max-width:1024px){#tug{flex-direction:column;height:clamp(920px,640px + 68vw,1300px)!important}.ha{width:100%;height:var(--p);flex:none;box-sizing:border-box;border-bottom:5px solid #fff}#tug .hm{box-sizing:border-box;height:auto;min-height:0;border-top:5px solid #fff;justify-content:flex-start;gap:clamp(12px,2.4vw,22px);padding-top:40px}
 #cols{--g:clamp(8px,1.4vw,14px);--c:calc((100cqw - 5*var(--g))/4)}#cols.two{--c:calc((100cqw - 4*var(--g))/3)}
-#big{inset:0 0 auto 0;width:100%;height:var(--p)}
+#big{position:fixed;inset:0;z-index:70;width:100%;height:100vh;height:100dvh;padding:max(18px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom));background:#0b0b0bf2;touch-action:none}#big.on{align-content:center;grid-template-rows:fit-content(100%) auto}#big .wlbl{width:min(100%,460px);margin:20px 0 0;rotate:-.6deg}#big img{max-height:calc(100dvh - 285px)}
 #grab{left:50%;top:var(--p);width:76px;height:76px;margin:-38px 0 0 -38px;touch-action:none;cursor:ns-resize}#grab::before{display:none}#grab svg{rotate:90deg}
 .keyr{padding:0 max(20px,4vw)}
 .hm canvas{height:clamp(150px,21vw,210px);flex:none}#songs{grid-template-columns:repeat(3,minmax(0,200px));padding:4px max(20px,4vw) 0;gap:clamp(14px,3vw,26px)!important}#songs .cov{width:100%}#songs .sn{font-size:clamp(17px,2.2vw,20px)}}.snt{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin-top:20px;min-height:2.8em;max-width:36em}#hms [aria-pressed=true]{background:#fff;color:var(--dp)}
@@ -990,22 +996,22 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
 
 // Posters: four columns of four, in order. f is the file name in posters/, r is height / width
 const posters=[
-{f:'slingshot',t:'Life is a slingshot',r:1.3333},
-{f:'heart',t:'Your heart is a muscle',r:1.3333},
-{f:'strike',t:'Strike now',r:1.2938},
-{f:'machine',t:'The age of machine',r:1.3333},
-{f:'pride',t:'The pride of a king',r:1.3333},
-{f:'gentle',t:'In a gentle way',r:1.3333},
-{f:'convenience',t:'Convenience costs',r:1.3333},
-{f:'bond',t:'Word is bond',r:1.2938},
-{f:'grow',t:'Grow as you go',r:1.3333},
-{f:'inferno',t:'Inferno',r:1.3333},
-{f:'space',t:'Space between us',r:1.3333},
-{f:'consume',t:'Consume more than you create',r:1.2938},
-{f:'kid',t:'You’re gonna go far, kid',r:1.333},
-{f:'same',t:'Is it the same for you?',r:1.2938},
-{f:'keemat',t:'Jeene ki yahi keemat',r:1.2936},
-{f:'great',t:'Go for the great',r:1.2938}];
+{f:'slingshot',t:'Life Is a Slingshot',d:'I read this line somewhere when life kept pulling me backward, and it clicked. The further back it pulls you, the further you fly.',r:1.3333},
+{f:'heart',t:'Your Heart Is a Muscle',d:'I made this when I was feeling low. The line’s from a Carly Rae Jepsen song I used to listen to at 14, and it made me realize how far I’ve come.',r:1.3333},
+{f:'strike',t:'Strike Now',d:'Live in the present, and don’t be afraid to be seen. The clock’s already melting.',r:1.2938},
+{f:'machine',t:'The Age of Machine',d:'We went from the stone age to the age of man, and now we’re slowly heading for doom. I mean, the age of machine.',r:1.3333},
+{f:'pride',t:'The Pride of a King',d:'Day 12 of a 31-day poster challenge. The prompt was “Cat.” It was a full moon in Leo, so it was never gonna be a house cat.',r:1.3333},
+{f:'gentle',t:'In a Gentle Way',d:'It’s a Gandhi quote I read somewhere. I’ve seen the impact I have on people myself, so I felt like this one needed to exist.',r:1.3333},
+{f:'convenience',t:'Convenience Costs',d:'There’s always a price to pay when you chase comfort, or never leave your comfort zone.',r:1.3333},
+{f:'bond',t:'Word Is Bond',d:'It was on a T-shirt I used to wear. The line is so serious that I just wanted to play around with the type.',r:1.2938},
+{f:'grow',t:'Grow As You Go',d:'Day 5 of a 31-day poster challenge. Your roots can go deep without everyone seeing them. You still need to keep growing.',r:1.3333},
+{f:'inferno',t:'Inferno',d:'From a 31-day poster challenge. The prompt was “Heat.” I think the poster says the rest.',r:1.3333},
+{f:'space',t:'Spaces',d:'The prompt was “Space,” and the line’s from “Spaces” by One Direction, which I listened to a lot back in 2014. The S swings in and out, the way people get closer and drift apart.',r:1.3333},
+{f:'consume',t:'Consume More Than You Create',d:'It’s supposed to be the other way around. I flipped it because that’s the world we live in right now, and I wanted to be cheeky about it.',r:1.2938},
+{f:'kid',t:'You’re Gonna Go Far, Kid',d:'Day 9 of a 31-day poster challenge. The prompt was “Run.” I picked the running jaguar first and built everything else around it. The title’s from the song by The Offspring.',r:1.333},
+{f:'same',t:'Is It the Same for You?',d:'A line from “Antichrist” by The 1975. I made this during one of the lowest times of my life, and it’s still one of my favorites. Looking back, I’m proud of it, and of how far I’ve come.',r:1.2938},
+{f:'keemat',t:'Jeene Ki Yahi Keemat',d:'“This is the price of living: lose your innocence.” It’s a line from “Ek Din” by Raman Negi. I made this in New York, a year after moving here, thinking about Mumbai.',r:1.2936},
+{f:'great',t:'Go for the Great',d:'One of my earliest posters. It felt like my future self was telling me not to be afraid to give up the good. Sacrifice is just the other side of that coin.',r:1.2938}];
 // Songs: t is the title, n the note under it, cover the art, url the Spotify link, clip a 30-second audio file.
 // Leave cover out and the song gets the "Coming soon" sleeve; with no clip either, tapping it strums the strings
 const songs=[{t:'Half Asleep',n:'Listen on Spotify',cover:'/a/songs/half-asleep.webp',clip:'/a/songs/half-asleep.mp3',url:'https://open.spotify.com/track/7zPl3kr3CMnjVXSp9k3aJX'},{t:'Afraid to Lose',n:'Coming soon',cover:'/a/songs/afraid-to-lose.webp',clip:'/a/songs/afraid-to-lose.mp3'},{t:'Like Me',n:'Coming soon',clip:'/a/songs/like-me.mp3'}];
@@ -1138,10 +1144,10 @@ near($$('.film,.tug'),()=>document.documentElement.classList.add('nf'));
 let wn=false;near([$('#tug')],()=>{wn=true;$$('img',cols).forEach(i=>{i.loading='eager'})});
 const nar=matchMedia('(max-width:700px)'),cols=$('#cols');
 const wall=()=>{const two=nar.matches,C=two?[0,1,2].map(c=>posters.filter((_,i)=>i%3===c)):[0,1,2,3].map(c=>posters.slice(c*4,c*4+4));cols.classList.toggle('two',two);
- cols.innerHTML=C.map(c=>`<div class="col">${[...c,...c].map((p,r)=>`<button class="po" data-i="${posters.indexOf(p)}" aria-label="Open poster: ${p.t}"${r>=c.length?' tabindex="-1" aria-hidden="true"':''}><img loading="${wn?'eager':'lazy'}" src="/a/posters/${p.f}-s.webp" alt="" width="480" height="${Math.round(480*p.r)}"></button>`).join('')}</div>`).join('')};wall();nar.addEventListener('change',wall);
+ cols.innerHTML=C.map(c=>`<div class="col">${[...c,...c].map((p,r)=>`<button class="po" data-i="${posters.indexOf(p)}" data-t="${p.t}" aria-label="Open poster: ${p.t}"${r>=c.length?' tabindex="-1" aria-hidden="true"':''}><img loading="${wn?'eager':'lazy'}" src="/a/posters/${p.f}-s.webp" alt="" width="480" height="${Math.round(480*p.r)}"></button>`).join('')}</div>`).join('')};wall();nar.addEventListener('change',wall);
 const big=$('#big');let from;
-cols.addEventListener('click',e=>{const b=e.target.closest('.po');if(!b)return;from=b;const p=posters[b.dataset.i];big.innerHTML=`<img src="/a/posters/${p.f}-s.webp" width="1100" height="${Math.round(1100*p.r)}" alt="${p.t}, poster">`;const im=big.firstChild,hi=new Image();hi.onload=()=>{im.src=hi.src};hi.src=`/a/posters/${p.f}.webp`;
- big.classList.add('on');$('#tug').classList.add('open');big.focus({preventScroll:true});if(!rm.matches)im.animate([{transform:'rotate(8deg) scale(1.12)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.3,.4,1)'})});
+cols.addEventListener('click',e=>{const b=e.target.closest('.po');if(!b)return;from=b;const p=posters[b.dataset.i];big.innerHTML=`<img src="/a/posters/${p.f}-s.webp" width="1100" height="${Math.round(1100*p.r)}" alt="Poster"><span class="wlbl"><span class="wlbp" style="clip-path:${tear(7,30)}"><b>${p.t}</b><span>${p.d}</span></span></span>`;const im=big.firstChild,hi=new Image();hi.onload=()=>{im.src=hi.src};hi.src=`/a/posters/${p.f}.webp`;
+ big.setAttribute('aria-label',`${p.t}. ${p.d} Close poster`);big.classList.add('on');$('#tug').classList.add('open');big.focus({preventScroll:true});if(!rm.matches)im.animate([{transform:'rotate(8deg) scale(1.12)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.3,.4,1)'}),$('.wlbl',big).animate([{opacity:0,transform:'translateY(26px) rotate(3deg)'},{opacity:1,transform:'none'}],{duration:300,delay:200,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})});
 const shut=()=>{big.classList.remove('on');$('#tug').classList.remove('open');from?.focus({preventScroll:true});from?.blur()};big.onclick=shut;big.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 {
 const tug=$('#tug'),gr=$('#grab'),stk=matchMedia('(max-width:1024px)'),ori=()=>gr.setAttribute('aria-orientation',stk.matches?'vertical':'horizontal');ori();stk.addEventListener('change',ori);let v=50,raf=0,vel=0;
