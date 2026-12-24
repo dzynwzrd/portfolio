@@ -1058,7 +1058,19 @@ const fill=(p,k)=>{p.style.setProperty('--bg',H[k][2]);p.style.setProperty('--tx
 const rest=()=>em*(innerWidth<=700?.35:.32)*(hov?1.45:1);
 // Fold the top sheet along a line d px in from its bottom left corner. The far side is mirrored over the line, like paper
 const sync=()=>{if(fly.parentNode===h)fly.style.transform=s.style.transform};addEventListener('scroll',()=>requestAnimationFrame(()=>requestAnimationFrame(sync)),{passive:true});
-const fold=d=>{D=d;sync();const full=w+hh*.3,a=(38-30*Math.min(1,d/full*1.6))*Math.PI/180,x=Math.cos(a),y=-Math.sin(a),px=x*d,py=hh+y*d,B=w*3+hh*3,R=Math.ceil(Math.hypot(w,hh)*1.05),f=(u,v)=>`${(px-y*u*B+x*v*B).toFixed(1)}px ${(py+x*u*B+y*v*B).toFixed(1)}px`,k=2*(px*x+py*y);
+// The rip: thousands of tiny fibre snaps, louder and denser the faster the fold moves. Only after a click or drag
+let tc,tg,tl,ts,till=0,td=0,tt=0,tv=0,cut=0;
+const wake=()=>{if(rm.matches)return;try{if(!tc){tc=new (window.AudioContext||webkitAudioContext)();const R=tc.sampleRate,N=R*1.7|0,b=tc.createBuffer(1,N,R),o=b.getChannelData(0);
+ let i=0,lp=0;while(i<N){const q=.55+.45*Math.sin(i/R*23)*Math.sin(i/R*61+1);i+=1+(-Math.log(1-Math.random())*R/(1500*q+120)|0);const a=.08+.92*Math.random()**7,l=R*(.0004+.0035*Math.random()**2)|0;for(let k=0;k<l*4&&i+k<N;k++)o[i+k]+=a*(Math.random()*2-1)*Math.exp(-k/l)}
+ for(let k=0;k<N;k++){lp+=.09*(o[k]-lp);o[k]=(o[k]-lp*.72)*(.68+.55*Math.abs(Math.sin(k/R*170+3*Math.sin(k/R*19)))**2)+(Math.random()*2-1)*.018}
+ ts=tc.createBufferSource();ts.buffer=b;ts.loop=true;const hp=tc.createBiquadFilter();hp.type='highpass';hp.frequency.value=375;const pk=tc.createBiquadFilter();pk.type='peaking';pk.frequency.value=2100;pk.Q.value=.75;pk.gain.value=7;tl=tc.createBiquadFilter();tl.type='lowpass';tl.frequency.value=5000;tg=tc.createGain();tg.gain.value=0;ts.connect(hp).connect(pk).connect(tl).connect(tg).connect(tc.destination);ts.start(0,Math.random()*1.5)}
+ tc.state==='running'||tc.resume()}catch{}};
+const rip=d=>{const now=performance.now(),dt=Math.max(4,now-tt),dv=(d-td)/w/dt*1000;td=d;tt=now;if(!tc||now>till||dt>140){tv=0;return}
+ const on=d<w*1.12;tv+=(Math.abs(dv)-tv)*.45;const f=Math.min(1,tv/2.2),c=tc.currentTime,lv=on?f**.6*(dv<0?.1:.46)*(.8+Math.random()*.4):0;
+ tg.gain.cancelScheduledValues(c);tg.gain.setTargetAtTime(lv,c,.008);tg.gain.setTargetAtTime(0,c+.05,.025);tl.frequency.setTargetAtTime(dv<0?2200:3100+f*6800,c,.02);ts.playbackRate.setTargetAtTime(.62+f*.55,c,.03);
+ if(on)cut=0;else if(!cut&&dv>0){cut=1;const g=tc.createGain(),s2=tc.createBufferSource();s2.buffer=ts.buffer;s2.playbackRate.value=1.5;g.gain.setValueAtTime(.5,c);g.gain.exponentialRampToValueAtTime(.001,c+.09);s2.connect(g).connect(tc.destination);s2.start(c,Math.random()*1.5,.1)}};
+for(const v of['pointerup','touchend','click'])h.addEventListener(v,()=>tc&&wake());
+const fold=d=>{D=d;sync();rip(d);const full=w+hh*.3,a=(38-30*Math.min(1,d/full*1.6))*Math.PI/180,x=Math.cos(a),y=-Math.sin(a),px=x*d,py=hh+y*d,B=w*3+hh*3,R=Math.ceil(Math.hypot(w,hh)*1.05),f=(u,v)=>`${(px-y*u*B+x*v*B).toFixed(1)}px ${(py+x*u*B+y*v*B).toFixed(1)}px`,k=2*(px*x+py*y);
  top.style.clipPath=`polygon(${f(-1,0)},${f(1,0)},${f(1,1)},${f(-1,1)})`;fsh.style.clipPath=flap.style.clipPath=`polygon(${f(-1,0)},${f(1,0)},${f(1,-1)},${f(-1,-1)})`;
  flap.style.transform=`matrix(${1-2*x*x},${-2*x*y},${-2*x*y},${1-2*y*y},${k*x},${k*y})`;fsh.style.transform='translate(3px,4px) '+flap.style.transform;const g=Math.max(em*.3,Math.min(d,em*1.6));
  fsi.style.cssText=shd.style.cssText=`width:${R}px;height:${R*2}px;transform:translate(${px}px,${py}px) rotate(${Math.atan2(-y,-x)}rad) translateY(-50%);background:linear-gradient(90deg,#a9a9a3 0,#fff ${g*.22}px,#f6f6f2 ${g*.5}px,#d6d6d0 ${g*1.05}px,#e9e9e4 ${g*1.8}px)`};
@@ -1068,20 +1080,20 @@ const back=p=>1+2.4*(p-1)**3+1.4*(p-1)**2,soft=p=>p<.5?2*p*p:1-(2-2*p)**2/2;
 const layout=()=>{if(!h.offsetWidth)return;em=parseFloat(getComputedStyle(s).fontSize);const e=$('.hstx',top);e.style.fontSize='';e.innerHTML=span(0);W=e.offsetWidth;s.style.width=Math.ceil(W+em*.68)+'px';w=s.offsetWidth;hh=s.offsetHeight;fill(top,n);fill(und,(n+1)%H.length);if(!busy){cancelAnimationFrame(raf);fly.parentNode===s||drop();fold(rest())}};
 const press=()=>rm.matches||$('svg',nx).animate([{scale:1},{scale:.82},{scale:1}],{duration:260,easing:'ease-out'});
 const lift=()=>{if(fly.parentNode===h)return;h.append(fly);fly.style.cssText=`left:${s.offsetLeft}px;top:${s.offsetTop}px;width:${w}px;height:${hh}px;right:auto;bottom:auto;rotate:-.7deg;transform:${s.style.transform};font-size:${em}px`;;h.classList.add('peeling')},drop=()=>{h.classList.remove('peeling');s.append(fly);fly.style.cssText=''};
-const next=()=>{if(busy){again=true;return}busy=true;const pull=D>rest()*1.8,ms=pull?200+480*(1-D/end()):760;pull||press();const m=(n+1)%H.length;
+const next=()=>{if(busy){again=true;return}busy=true;wake();till=1/0;const pull=D>rest()*1.8,ms=pull?200+480*(1-D/end()):760;pull||press();const m=(n+1)%H.length;
  lift();hit.style.pointerEvents='none';
  $('.ring').style.stroke=H[m][4]||'var(--pen)';rm.matches||draw($('.ring path'),260);
- const done=()=>{n=m;fill(top,n);fill(und,(n+1)%H.length);drop();hit.style.pointerEvents='';h.setAttribute('aria-label',`Designs people actually ${H[n][0]+H[n][1]}`);$('#hsay').textContent=h.getAttribute('aria-label');busy=false;fold(0);to(rest(),420,back);if(again){again=false;setTimeout(next,60)}};
+ const done=()=>{till=0;n=m;fill(top,n);fill(und,(n+1)%H.length);drop();hit.style.pointerEvents='';h.setAttribute('aria-label',`Designs people actually ${H[n][0]+H[n][1]}`);$('#hsay').textContent=h.getAttribute('aria-label');busy=false;fold(0);to(rest(),420,back);if(again){again=false;setTimeout(next,60)}};
  if(rm.matches)return done();
  fly.animate([{translate:'0 0',opacity:1},{translate:'0 0',opacity:1,offset:ms*.62/(ms+290),easing:'cubic-bezier(.5,0,.9,.6)'},{translate:'14vw 105vh',opacity:1}],{duration:ms+290,fill:'none'});
  to(end(),ms,pull?p=>1-(1-p)**2:soft,()=>{top.style.clipPath='inset(50%)';setTimeout(done,280)})};
 nx.onclick=next;
 // Grab the bottom strip anywhere and pull right. Past the halfway mark it finishes by itself; let go early and it springs back
 let grab=null;const free=()=>{const g=grab;grab=null;try{g&&s.releasePointerCapture(g.id)}catch{}return g};
-const letgo=()=>{const g=free();if(g)g.m<6||D>rest()+w*.1?next():to(rest(),420,back,drop)};
-s.addEventListener('pointerdown',e=>{if(busy||e.button)return;if(e.pointerType==='mouse'||e.target===hit)e.preventDefault();cancelAnimationFrame(raf);grab={id:e.pointerId,x:e.clientX,y:e.clientY,d:D,m:0};s.setPointerCapture(e.pointerId)});
+const letgo=()=>{till=performance.now()+430;const g=free();if(g)g.m<6||D>rest()+w*.1?next():to(rest(),420,back,drop)};
+s.addEventListener('pointerdown',e=>{if(busy||e.button)return;if(e.pointerType==='mouse'||e.target===hit)e.preventDefault();cancelAnimationFrame(raf);wake();till=1/0;grab={id:e.pointerId,x:e.clientX,y:e.clientY,d:D,m:0};s.setPointerCapture(e.pointerId)});
 s.addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;if(e.pointerType==='mouse'&&!e.buttons)return letgo();const dx=e.clientX-grab.x,dy=e.clientY-grab.y;grab.m=Math.max(grab.m,Math.hypot(dx,dy));if(grab.m<6)return;lift();fold(Math.max(em*.08,grab.d+dx*.8-dy*.12));if(D>w*.42){free();next()}});
-s.addEventListener('pointerup',letgo);s.addEventListener('lostpointercapture',letgo);s.addEventListener('pointercancel',()=>{if(free())to(rest(),420,back,drop)});
+s.addEventListener('pointerup',letgo);s.addEventListener('lostpointercapture',letgo);s.addEventListener('pointercancel',()=>{till=performance.now()+430;if(free())to(rest(),420,back,drop)});
 for(const e of[s,nx]){e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'){hov=1;busy||grab||to(rest(),260,back,drop)}});e.addEventListener('pointerleave',()=>{hov=0;busy||grab||to(rest(),260,back,drop)})}
 {const p=tear(9),q=tear(8);for(const e of[$('.sh',s),...$$('.lip',s),jag,fsj])e.style.clipPath=p;for(const e of $$('.face,.tex',s))e.style.clipPath=q}
 const flick=()=>{if(n||busy||grab||hov||scrollY>innerHeight*.6)return;to(rest()*1.7,300,soft,()=>to(rest(),420,back,drop))};
