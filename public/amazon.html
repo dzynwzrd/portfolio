@@ -1046,7 +1046,7 @@ const posters=[
 {f:'great',t:'Go for the Great',d:'One of my earliest posters. It felt like my future self was telling me not to be afraid to give up the good. Sacrifice is just the other side of that coin.',r:1.2938}];
 // Songs: t is the title, n the note under it, cover the art, url the Spotify link, clip a 30-second audio file.
 // Leave cover out and the song gets the "Coming soon" sleeve; with no clip either, tapping it strums the strings
-const songs=[{t:'Half Asleep',n:'Listen on Spotify',cover:'/a/songs/half-asleep.webp',clip:'/a/songs/half-asleep.mp3',url:'https://open.spotify.com/track/7zPl3kr3CMnjVXSp9k3aJX'},{t:'Afraid to Lose',n:'Coming soon',cover:'/a/songs/afraid-to-lose.webp',clip:'/a/songs/afraid-to-lose.mp3'},{t:'Like Me',n:'Coming soon',cover:'/a/songs/like-me-blue.webp',clip:'/a/songs/like-me.mp3'}];
+const songs=[{t:'Half Asleep',n:'Listen on Spotify',cover:'/a/songs/half-asleep.webp',clip:'/a/songs/half-asleep.mp3',url:'https://open.spotify.com/track/7zPl3kr3CMnjVXSp9k3aJX'},{t:'Afraid to Lose',n:'Coming soon',cover:'/a/songs/afraid-to-lose.webp',clip:'/a/songs/afraid-to-lose.mp3'},{t:'Like Me',n:'Coming soon',cover:'/a/songs/like-me-cover.webp',clip:'/a/songs/like-me.mp3'}];
 
 // Torn paper edges
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -1244,6 +1244,11 @@ const tdqq=()=>{$('#tdt').muted||$('#tdm').click()};const au=new Audio();let cur
 const quiet=()=>{if(!cur)return;const b=cur;cur=null;au.pause();const m=$('small',b);if(m)m.textContent=songs[b.dataset.i].n;b.setAttribute('aria-pressed',false);b.style.removeProperty('--k')};
 au.ontimeupdate=()=>{if(!cur)return;const T=Math.min(30,au.duration||30);if(au.currentTime>=T)return quiet();cur.style.setProperty('--k',au.currentTime/T);const m=$('small',cur);if(m)m.textContent=`Playing 0:${String(Math.floor(au.currentTime)).padStart(2,'0')}`};au.onended=quiet;au.onerror=quiet;
 addEventListener('hashchange',quiet);addEventListener('hush',quiet);
+$$('#songs .cov').forEach(c=>{const p=$('.plb',c);if(!p)return;let x=0,y=0,tx=0,ty=0,id=0;
+const go=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;if(Math.abs(tx-x)+Math.abs(ty-y)<.3){x=tx;y=ty;id=0}else id=requestAnimationFrame(go);p.style.transform=x||y?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`:''};
+const to=(a,b)=>{tx=a;ty=b;id||(id=requestAnimationFrame(go))};
+c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||rm.matches)return;const r=c.getBoundingClientRect(),w=p.clientWidth||p.getBoundingClientRect().width,f=(v,m)=>Math.max(0,Math.min(m-w,v-w/2));to(f(e.clientX-r.left,r.width),f(e.clientY-r.top,r.height))});
+c.addEventListener('pointerleave',()=>to(0,0))});
 $$('#songs button').forEach(b=>{const s=songs[b.dataset.i];if(s.clip){b.setAttribute('aria-pressed',false);b.setAttribute('aria-label',`Play a 30-second snippet of ${s.t}${s.url?'':', coming soon'}`)}b.onclick=()=>{const was=cur;quiet();if(s.clip){if(was===b)return;cur=b;tdqq();au.src=s.clip;b.setAttribute('aria-pressed',true);au.play().catch(quiet);return}
  ac||=new (window.AudioContext||webkitAudioContext)();ac.resume();for(let n=0;n<6;n++)setTimeout(()=>hit(n,.4),n*45)}});
 }
